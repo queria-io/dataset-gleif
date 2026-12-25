@@ -1,0 +1,40 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 承継先
+  en: Successors
+description:
+  ja: |-
+    合併などでなくなった法人を引き継いだ法人です。1 行が 1 つの承継先です。
+
+    - 承継先に LEI が無いときは、名前だけが入っています
+  en: |-
+    Entities that succeeded an entity that ended through a merger or similar. One row is one successor.
+
+    - If the successor has no LEI, only its name is present
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 引き継がれた側の LEI
+      en: LEI of the entity that was succeeded
+  - name: successor_lei
+    title:
+      ja: 承継先の LEI
+      en: Successor LEI
+  - name: successor_name
+    title:
+      ja: 承継先の名前
+      en: Successor name
+    description:
+      ja: LEI があるときは NULL
+      en: NULL if the LEI is present
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

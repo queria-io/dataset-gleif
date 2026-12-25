@@ -1,0 +1,8 @@
+name: Check
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    uses: queria-io/dataset-shared/.github/workflows/check.yml@main

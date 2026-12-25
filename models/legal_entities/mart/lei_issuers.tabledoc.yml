@@ -1,0 +1,35 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: LEI の発行機関
+  en: LEI issuers
+description:
+  ja: |-
+    LEI を発行・管理する機関（LOU）の一覧です。1 行が 1 つの機関です。
+  en: |-
+    Organizations that issue and manage LEIs (Local Operating Units). One row is one organization.
+primary_key: [lei]
+sources: [gleif-api]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 発行機関自身の LEI
+      en: LEI of the issuer itself
+  - name: name
+    title:
+      ja: 名前
+      en: Name
+  - name: marketing_name
+    title:
+      ja: 通称
+      en: Marketing name
+  - name: accreditation_date
+    title:
+      ja: GLEIF が認定した日
+      en: Date accredited by GLEIF
+  - name: website_url
+    title:
+      ja: ウェブサイト
+      en: Website

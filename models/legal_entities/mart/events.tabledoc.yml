@@ -1,0 +1,76 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 法人の出来事
+  en: Legal entity events
+description:
+  ja: |-
+    商号や住所の変更、合併、解散、破産などの出来事です。1 行が 1 つの出来事です。
+
+    - 元のファイルに合わせて、1 つの法人につき 5 件までです。すべての出来事はそろっていません
+    - 出来事の届け出が無い法人もあります
+  en: |-
+    Events such as changes of name or address, mergers, dissolutions and bankruptcies. One row is one event.
+
+    - As in the source file, up to five events per entity are included, so the list is not complete
+    - Some entities have no reported events
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 20 桁の英数字
+      en: 20 alphanumeric characters
+  - name: event_type
+    title:
+      ja: 出来事の種類
+      en: Event type
+    description:
+      ja: CHANGE_LEGAL_NAME（商号変更）、MERGERS_AND_ACQUISITIONS、DISSOLUTION（解散）など
+      en: CHANGE_LEGAL_NAME, MERGERS_AND_ACQUISITIONS, DISSOLUTION, etc.
+    dimension: categorical
+  - name: event_status
+    title:
+      ja: 進み具合
+      en: Event status
+    description:
+      ja: COMPLETED・IN_PROGRESS・WITHDRAWN_CANCELLED
+      en: COMPLETED, IN_PROGRESS or WITHDRAWN_CANCELLED
+    dimension: categorical
+  - name: event_group_type
+    title:
+      ja: まとまりの種類
+      en: Event group type
+    description:
+      ja: STANDALONE は単独の出来事。ほかは、同時に起きた出来事のまとまり
+      en: STANDALONE is a single event. Other values group events that happened together
+    dimension: categorical
+  - name: effective_date
+    title:
+      ja: 効力が生じた日
+      en: Effective date
+    dimension: time
+  - name: recorded_at
+    title:
+      ja: 記録した日時
+      en: Recorded at
+  - name: validation_documents
+    title:
+      ja: 確認に使った書類
+      en: Validation documents
+    dimension: categorical
+  - name: validation_reference
+    title:
+      ja: 書類への参照
+      en: Validation reference
+    description:
+      ja: URL や説明の文
+      en: URL or text
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

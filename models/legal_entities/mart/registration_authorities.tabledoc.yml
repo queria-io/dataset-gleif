@@ -1,0 +1,52 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 登録機関
+  en: Registration authorities
+description:
+  ja: |-
+    各国の登記所や税務当局など、法人の番号を出す機関のコードの一覧です。1 行が 1 つの機関の登録簿です。
+  en: |-
+    Codes of the company registers, tax authorities and other bodies that issue numbers to legal entities. One row is one register.
+primary_key: [registration_authority_code]
+sources: [gleif-api]
+columns:
+  - name: registration_authority_code
+    title:
+      ja: 登録機関のコード
+      en: Registration authority code
+    description:
+      ja: RA で始まる 8 文字
+      en: Eight characters starting with RA
+  - name: register_name
+    title:
+      ja: 登録簿の名前
+      en: Register name
+    description:
+      ja: 英語など
+      en: In English, etc.
+  - name: register_local_name
+    title:
+      ja: 現地語の登録簿の名前
+      en: Register name in the local language
+  - name: organization_name
+    title:
+      ja: 機関の名前
+      en: Organization name
+    description:
+      ja: 英語など
+      en: In English, etc.
+  - name: organization_local_name
+    title:
+      ja: 現地語の機関の名前
+      en: Organization name in the local language
+  - name: country_codes
+    title:
+      ja: 国コードの一覧
+      en: Country codes
+    description:
+      ja: ISO 3166-1 の 2 文字
+      en: ISO 3166-1 alpha-2
+  - name: website_url
+    title:
+      ja: ウェブサイト
+      en: Website
