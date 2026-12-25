@@ -1,0 +1,46 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 親会社を届け出ない理由
+  en: Reasons for not reporting a parent
+description:
+  ja: |-
+    親会社の LEI を届け出ていない法人の、その理由です。1 行が 1 つの理由です。
+
+    - 直接の親会社と最終の親会社で別の行になります
+  en: |-
+    The reasons entities give for not reporting the LEI of a parent. One row is one reason.
+
+    - The direct parent and the ultimate parent are on separate rows
+primary_key: [lei, parent_type, reason]
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 20 桁の英数字
+      en: 20 alphanumeric characters
+  - name: parent_type
+    title:
+      ja: 親会社の種類
+      en: Parent type
+    description:
+      ja: DIRECT_ か ULTIMATE_ で始まる。直接の親会社と最終の親会社
+      en: "Starts with DIRECT_ or ULTIMATE_: the direct or the ultimate parent"
+    dimension: categorical
+  - name: reason
+    title:
+      ja: 理由
+      en: Reason
+    description:
+      ja: NATURAL_PERSONS（個人が支配）、NON_CONSOLIDATING（連結の対象でない）、NO_LEI（親会社に LEI が無い）など
+      en: NATURAL_PERSONS (controlled by individuals), NON_CONSOLIDATING, NO_LEI (the parent has no LEI), etc.
+    dimension: categorical
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

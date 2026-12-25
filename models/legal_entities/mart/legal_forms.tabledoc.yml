@@ -1,0 +1,59 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 法的形態
+  en: Legal forms
+description:
+  ja: |-
+    株式会社・合同会社など、各国の法人の形態のコード（ISO 20275）の一覧です。1 行が 1 つの形態の 1 つの名前です。
+
+    - 公用語が複数ある国の形態は、言語ごとに行があります。entities と結合するときは、言語を 1 つに絞ってください
+  en: |-
+    Codes for the legal forms of each country (ISO 20275), such as Kabushiki Kaisha. One row is one name of one form.
+
+    - Forms of countries with several official languages have a row per language. Keep one language when you join with entities
+sources: [gleif-api]
+columns:
+  - name: legal_form_code
+    title:
+      ja: 法的形態のコード
+      en: Legal form code
+  - name: name_language_code
+    title:
+      ja: 名前の言語
+      en: Language of the name
+    dimension: categorical
+  - name: name
+    title:
+      ja: 名前
+      en: Name
+    description:
+      ja: 現地語。株式会社 など
+      en: In the local language
+  - name: transliterated_name
+    title:
+      ja: ローマ字の名前
+      en: Romanized name
+  - name: country_code
+    title:
+      ja: 国コード
+      en: Country code
+    description:
+      ja: ISO 3166-1 の 2 文字
+      en: ISO 3166-1 alpha-2
+    entity: country
+  - name: region_code
+    title:
+      ja: 地域コード
+      en: Region code
+    description:
+      ja: ISO 3166-2 のコード。州ごとの形態だけ
+      en: ISO 3166-2 code. Only for forms of a state or similar
+    dimension: categorical
+  - name: created_date
+    title:
+      ja: 一覧に加わった日
+      en: Date added to the list
+  - name: is_active
+    title:
+      ja: 使われているコードか
+      en: Is active

@@ -1,0 +1,48 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: gleif
+title:
+  ja: LEI（取引主体識別子）
+  en: Legal Entity Identifiers (LEI)
+description:
+  ja: |-
+    世界の法人やファンドに付く 20 桁の ID、LEI（取引主体識別子）の全件です。名称・所在地・登記の番号・親会社との関係を収録しています。日本の法人には法人番号を付けているので、国内のデータと結合できます。毎週取り直します。
+
+    個人事業主の名前・番号・番地は載せていません。
+
+    出典：GLEIF（Global Legal Entity Identifier Foundation）の LEI データ（https://www.gleif.org/）を加工して作成。GLEIF がこのデータセットを支援・承認しているものではありません
+  en: |-
+    All Legal Entity Identifiers (LEIs), the 20-character IDs assigned to companies, funds and other legal entities worldwide, with names, addresses, registration numbers and parent relationships. Japanese companies also have their Corporate Number, so you can join them with Japanese data. The data is retrieved again every week.
+
+    Names, numbers and street addresses of sole proprietors are not included.
+
+    Source: Created by processing LEI data from the Global Legal Entity Identifier Foundation (GLEIF, https://www.gleif.org/). GLEIF does not support or authorize this dataset
+topics:
+  - LEI
+  - 取引主体識別子
+  - 企業マスタ
+  - 法人番号
+  - 親会社
+  - ファンド
+synonyms: [LEI, 取引主体識別子, Legal Entity Identifier, GLEIF, 企業コード]
+language: en
+licenses:
+  - CC0-1.0
+sources:
+  - id: golden-copy
+    title: GLEIF Golden Copy
+    url: https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy
+  - id: gleif-api
+    title: GLEIF API
+    url: https://www.gleif.org/en/lei-data/gleif-api
+contributors:
+  - id: gleif
+    title: Global Legal Entity Identifier Foundation (GLEIF)
+    url: https://www.gleif.org/
+    roles:
+      - rightsHolder
+update_frequency: weekly
+schemas:
+  - name: legal_entities
+    title:
+      ja: 法人とファンド
+      en: Legal entities

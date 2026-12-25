@@ -1,0 +1,144 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: LEI どうしの関係
+  en: Relationships between LEIs
+description:
+  ja: |-
+    親会社・ファンドの運用会社・支店の本店など、LEI を持つ法人どうしの関係です。1 行が 1 つの関係です。lei から見た相手が related_lei です。
+
+    - 親会社は、会計上の連結の親会社です。直接の親会社と最終の親会社が別の行にあります
+    - 親会社に LEI が無いときなど、行が無い理由は reporting_exceptions にあります
+  en: |-
+    Relationships between entities with LEIs, such as parent companies, fund managers and the head offices of branches. One row is one relationship, from lei to related_lei.
+
+    - Parents are accounting consolidation parents. The direct parent and the ultimate parent are on separate rows
+    - The reasons a parent is missing, such as having no LEI, are in reporting_exceptions
+primary_key: [lei, relationship_type, related_lei]
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 子会社・ファンド・支店の側
+      en: The subsidiary, fund or branch
+  - name: relationship_type
+    title:
+      ja: 関係の種類
+      en: Relationship type
+    description:
+      ja: IS_DIRECTLY_CONSOLIDATED_BY（直接の親会社）、IS_ULTIMATELY_CONSOLIDATED_BY（最終の親会社）、IS_FUND-MANAGED_BY など
+      en: IS_DIRECTLY_CONSOLIDATED_BY, IS_ULTIMATELY_CONSOLIDATED_BY, IS_FUND-MANAGED_BY, etc.
+    dimension: categorical
+  - name: related_lei
+    title:
+      ja: 相手の LEI
+      en: Related LEI
+    description:
+      ja: 親会社・運用会社・本店の側
+      en: The parent, fund manager or head office
+  - name: relationship_status
+    title:
+      ja: 関係の状態
+      en: Relationship status
+    description:
+      ja: ACTIVE か INACTIVE
+      en: ACTIVE or INACTIVE
+    dimension: categorical
+  - name: relationship_start_date
+    title:
+      ja: 関係の開始日
+      en: Relationship start date
+  - name: relationship_end_date
+    title:
+      ja: 関係の終了日
+      en: Relationship end date
+  - name: accounting_period_start_date
+    title:
+      ja: 会計期間の開始日
+      en: Accounting period start date
+    description:
+      ja: 確認に使った決算の期間
+      en: Period of the financial statements used for validation
+  - name: accounting_period_end_date
+    title:
+      ja: 会計期間の終了日
+      en: Accounting period end date
+  - name: document_filing_start_date
+    title:
+      ja: 書類の有効期間の開始日
+      en: Document filing period start date
+  - name: document_filing_end_date
+    title:
+      ja: 書類の有効期間の終了日
+      en: Document filing period end date
+  - name: accounting_standard
+    title:
+      ja: 会計基準
+      en: Accounting standard
+    description:
+      ja: IFRS・US_GAAP など
+      en: IFRS, US_GAAP, etc.
+    dimension: categorical
+  - name: consolidation_percentage
+    title:
+      ja: 連結の割合
+      en: Consolidation percentage
+    description:
+      ja: 単位は %。届け出のままで、100 を超える誤りとみられる値もある
+      en: In percent, as reported. A few values exceed 100 and appear to be errors
+  - name: registration_status
+    title:
+      ja: 登録の状態
+      en: Registration status
+    description:
+      ja: PUBLISHED（有効）、LAPSED（更新切れ）など
+      en: PUBLISHED, LAPSED (not renewed), etc.
+    dimension: categorical
+  - name: initial_registered_at
+    title:
+      ja: 最初の登録日時
+      en: First registered at
+  - name: last_updated_at
+    title:
+      ja: 最終更新日時
+      en: Last updated at
+  - name: next_renewal_at
+    title:
+      ja: 次の更新期限
+      en: Next renewal due at
+  - name: managing_lei_issuer
+    title:
+      ja: 管理する発行機関
+      en: Managing LEI issuer
+    description:
+      ja: 登録を管理する発行機関の LEI。lei_issuers と結び付く
+      en: LEI of the issuer that manages the record. Matches lei_issuers
+  - name: validation_level
+    title:
+      ja: 確認の度合い
+      en: Validation level
+    description:
+      ja: FULLY_CORROBORATED（公的な資料で確認）、PARTIALLY_CORROBORATED、ENTITY_SUPPLIED_ONLY（自己申告）
+      en: FULLY_CORROBORATED (checked against public sources), PARTIALLY_CORROBORATED or ENTITY_SUPPLIED_ONLY (reported by the entity)
+    dimension: categorical
+  - name: validation_documents
+    title:
+      ja: 確認に使った書類
+      en: Validation documents
+    dimension: categorical
+  - name: validation_reference
+    title:
+      ja: 書類への参照
+      en: Validation reference
+    description:
+      ja: URL や説明の文
+      en: URL or text
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

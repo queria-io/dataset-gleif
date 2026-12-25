@@ -1,0 +1,48 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: そのほかの名前
+  en: Other names
+description:
+  ja: |-
+    正式名のほかに届け出ている名前です。1 行が 1 つの名前です。旧名・屋号・別の言語の正式名・ローマ字の表記があります。
+
+    - 元のファイルに合わせて、1 つの法人につき種類の大分けごとに 5 件までです
+    - 個人事業主は含みません
+  en: |-
+    Names reported in addition to the legal name. One row is one name: previous names, trading names, legal names in other languages and romanized names.
+
+    - As in the source file, up to five names and five transliterated names per entity are included
+    - Sole proprietors are not included
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 20 桁の英数字
+      en: 20 alphanumeric characters
+  - name: name
+    title:
+      ja: 名前
+      en: Name
+  - name: name_type
+    title:
+      ja: 名前の種類
+      en: Name type
+    description:
+      ja: PREVIOUS_LEGAL_NAME（旧名）、TRADING_OR_OPERATING_NAME（屋号）、ALTERNATIVE_LANGUAGE_LEGAL_NAME など
+      en: PREVIOUS_LEGAL_NAME, TRADING_OR_OPERATING_NAME, ALTERNATIVE_LANGUAGE_LEGAL_NAME, etc.
+    dimension: categorical
+  - name: name_language_code
+    title:
+      ja: 名前の言語
+      en: Language of the name
+    dimension: categorical
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

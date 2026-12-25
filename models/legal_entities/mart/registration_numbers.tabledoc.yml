@@ -1,0 +1,53 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 登記・税などの登録番号
+  en: Registration and tax numbers
+description:
+  ja: |-
+    LEI を持つ法人が、各国の登記や税などの登録で持つ番号です。1 行が 1 つの法人の、1 つの機関での番号です。各国の番号から LEI を引けます。
+
+    - entities の registration_number に、LEI の発行機関が確認に使った番号を足しています
+    - 番号の書き方は届け出のままです。同じ機関の番号でもハイフンの有無が違うことがあります
+    - 個人事業主は含みません
+  en: |-
+    Numbers that entities with an LEI have in company, tax and other registers. One row is one number of one entity at one authority. Use it to look up an LEI from a national number.
+
+    - It adds the numbers the LEI issuer used for validation to registration_number in entities
+    - Numbers are written as reported. Numbers from the same authority may or may not have hyphens
+    - Sole proprietors are not included
+primary_key: [lei, registration_authority_code, registration_number]
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 20 桁の英数字
+      en: 20 alphanumeric characters
+  - name: registration_authority_code
+    title:
+      ja: 登録機関のコード
+      en: Registration authority code
+    description:
+      ja: RA000412 は日本の法務局。registration_authorities と結び付く
+      en: RA000412 is the Legal Affairs Bureau of Japan. Matches registration_authorities
+    dimension: categorical
+  - name: registration_number
+    title:
+      ja: 番号
+      en: Number
+  - name: is_registration_authority
+    title:
+      ja: 登録機関の番号か
+      en: Is from the registration authority
+    description:
+      ja: false は、LEI の発行機関が確認に使っただけの番号
+      en: false means the number was only used by the LEI issuer for validation
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

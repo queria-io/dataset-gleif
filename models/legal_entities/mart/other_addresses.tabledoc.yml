@@ -1,0 +1,94 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 別の言語の住所
+  en: Addresses in other languages
+description:
+  ja: |-
+    登記上の住所と本社の住所を、別の言語やローマ字で書いたものです。1 行が 1 つの住所です。
+
+    - 個人事業主は含みません
+  en: |-
+    Legal and headquarters addresses written in another language or romanized. One row is one address.
+
+    - Sole proprietors are not included
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 20 桁の英数字
+      en: 20 alphanumeric characters
+  - name: address_type
+    title:
+      ja: 住所の種類
+      en: Address type
+    description:
+      ja: ALTERNATIVE_LANGUAGE（別の言語）か ASCII_TRANSLITERATED（ローマ字）と、LEGAL か HEADQUARTERS の組み合わせ
+      en: ALTERNATIVE_LANGUAGE or ASCII_TRANSLITERATED, combined with LEGAL or HEADQUARTERS
+    dimension: categorical
+  - name: address_language_code
+    title:
+      ja: 住所の言語
+      en: Language of the address
+    dimension: categorical
+  - name: address
+    title:
+      ja: 住所
+      en: Address
+    description:
+      ja: 番地や建物名まで。複数の行は「, 」でつないでいる
+      en: Street and building. Multiple lines are joined with a comma
+  - name: address_street_number
+    title:
+      ja: 住所の番地
+      en: Address number
+    description:
+      ja: 番地を分けて届け出ているときだけ入る
+      en: Present only if the number was reported separately
+  - name: address_building_number
+    title:
+      ja: 住所の部屋番号
+      en: Address number within building
+  - name: address_mail_routing
+    title:
+      ja: 住所の郵送の宛先
+      en: Address mail routing
+  - name: address_city
+    title:
+      ja: 住所の市区町村
+      en: Address city
+    description:
+      ja: 日本は都道府県名から書かれている行が多い
+      en: In Japan, many rows start with the prefecture name
+  - name: address_region_code
+    title:
+      ja: 住所の地域コード
+      en: Address region code
+    description:
+      ja: ISO 3166-2 のコード。US-NY など
+      en: ISO 3166-2 code such as US-NY
+    dimension: categorical
+  - name: address_country_code
+    title:
+      ja: 住所の国コード
+      en: Address country code
+    description:
+      ja: ISO 3166-1 の 2 文字
+      en: ISO 3166-1 alpha-2
+    entity: country
+  - name: address_postal_code
+    title:
+      ja: 住所の郵便番号
+      en: Address postal code
+    description:
+      ja: 書き方は国によって違う
+      en: The format differs by country
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

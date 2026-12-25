@@ -1,0 +1,284 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: LEI の登録内容
+  en: LEI records
+description:
+  ja: |-
+    LEI を持つ法人・ファンド・政府機関などの登録内容です。1 行が 1 つの LEI です。
+
+    - 今ある法人だけを数えるときは entity_status = 'ACTIVE' で絞ってください。registration_status の LAPSED は LEI の更新が切れた状態で、法人がなくなったとは限りません
+    - 日本の法人番号（legal_entity_number）は、登記の番号から計算しています。多くのファンドには付きません
+    - 個人事業主（SOLE_PROPRIETOR）の名前・番号・番地・郵便番号は NULL です
+  en: |-
+    Records of the companies, funds, government bodies and other entities that have an LEI. One row is one LEI.
+
+    - To count only entities that still exist, filter with entity_status = 'ACTIVE'. LAPSED in registration_status means the LEI was not renewed, not that the entity is gone
+    - The Japanese Corporate Number (legal_entity_number) is calculated from the registration number. Most funds do not have one
+    - The name, number, street address and postal code are NULL for sole proprietors (SOLE_PROPRIETOR)
+primary_key: [lei]
+sources: [golden-copy]
+columns:
+  - name: lei
+    title:
+      ja: LEI
+      en: LEI
+    description:
+      ja: 20 桁の英数字
+      en: 20 alphanumeric characters
+  - name: name
+    title:
+      ja: 正式名
+      en: Legal name
+    description:
+      ja: 登記されている名前。言語は name_language_code
+      en: Registered name. Its language is in name_language_code
+  - name: name_language_code
+    title:
+      ja: 正式名の言語
+      en: Language of the legal name
+    description:
+      ja: ja・en など
+      en: ja, en, etc.
+    dimension: categorical
+  - name: jurisdiction_code
+    title:
+      ja: 設立の準拠法の国・地域
+      en: Legal jurisdiction
+    description:
+      ja: JP・US-DE など。国か、国の中の地域のコード
+      en: Country or subdivision code such as JP or US-DE
+    dimension: categorical
+  - name: entity_category
+    title:
+      ja: 種類
+      en: Entity category
+    description:
+      ja: GENERAL（一般の法人）、FUND、SOLE_PROPRIETOR（個人事業主）、BRANCH（支店）など
+      en: GENERAL, FUND, SOLE_PROPRIETOR, BRANCH, etc.
+    dimension: categorical
+  - name: entity_subcategory
+    title:
+      ja: 政府機関の種類
+      en: Government entity type
+    description:
+      ja: CENTRAL_GOVERNMENT・LOCAL_GOVERNMENT など。政府機関だけ
+      en: CENTRAL_GOVERNMENT, LOCAL_GOVERNMENT, etc. Only for government entities
+    dimension: categorical
+  - name: entity_status
+    title:
+      ja: 法人の状態
+      en: Entity status
+    description:
+      ja: ACTIVE か INACTIVE。取り消された LEI や重複した LEI などでは NULL
+      en: ACTIVE or INACTIVE. NULL for annulled or duplicate LEIs and some others
+    dimension: categorical
+  - name: legal_form_code
+    title:
+      ja: 法的形態のコード
+      en: Legal form code
+    description:
+      ja: ISO 20275 の 4 文字。8888 は一覧に無い形態。legal_forms と結び付く
+      en: Four characters defined in ISO 20275. 8888 is a form not on the list. Matches legal_forms
+    dimension: categorical
+  - name: other_legal_form
+    title:
+      ja: そのほかの法的形態
+      en: Other legal form
+    description:
+      ja: 一覧に無い形態の名前など
+      en: Name of a form not on the list, etc.
+  - name: creation_date
+    title:
+      ja: 設立日
+      en: Creation date
+  - name: legal_address
+    title:
+      ja: 登記上の住所
+      en: Legal address
+    description:
+      ja: 番地や建物名まで。複数の行は「, 」でつないでいる
+      en: Street and building. Multiple lines are joined with a comma
+  - name: legal_address_street_number
+    title:
+      ja: 登記上の住所の番地
+      en: Legal address number
+    description:
+      ja: 番地を分けて届け出ているときだけ入る
+      en: Present only if the number was reported separately
+  - name: legal_address_building_number
+    title:
+      ja: 登記上の住所の部屋番号
+      en: Legal address number within building
+  - name: legal_address_mail_routing
+    title:
+      ja: 登記上の住所の郵送の宛先
+      en: Legal address mail routing
+  - name: legal_address_city
+    title:
+      ja: 登記上の住所の市区町村
+      en: Legal address city
+    description:
+      ja: 日本は都道府県名から書かれている行が多い
+      en: In Japan, many rows start with the prefecture name
+  - name: legal_address_region_code
+    title:
+      ja: 登記上の住所の地域コード
+      en: Legal address region code
+    description:
+      ja: ISO 3166-2 のコード。US-NY など
+      en: ISO 3166-2 code such as US-NY
+    dimension: categorical
+  - name: legal_address_country_code
+    title:
+      ja: 登記上の住所の国コード
+      en: Legal address country code
+    description:
+      ja: ISO 3166-1 の 2 文字
+      en: ISO 3166-1 alpha-2
+    entity: country
+  - name: legal_address_postal_code
+    title:
+      ja: 登記上の住所の郵便番号
+      en: Legal address postal code
+    description:
+      ja: 書き方は国によって違う
+      en: The format differs by country
+  - name: headquarters_address
+    title:
+      ja: 本社の住所
+      en: Headquarters address
+    description:
+      ja: 番地や建物名まで。複数の行は「, 」でつないでいる
+      en: Street and building. Multiple lines are joined with a comma
+  - name: headquarters_address_street_number
+    title:
+      ja: 本社の住所の番地
+      en: Headquarters address number
+    description:
+      ja: 番地を分けて届け出ているときだけ入る
+      en: Present only if the number was reported separately
+  - name: headquarters_address_building_number
+    title:
+      ja: 本社の住所の部屋番号
+      en: Headquarters address number within building
+  - name: headquarters_address_mail_routing
+    title:
+      ja: 本社の住所の郵送の宛先
+      en: Headquarters address mail routing
+  - name: headquarters_address_city
+    title:
+      ja: 本社の住所の市区町村
+      en: Headquarters address city
+    description:
+      ja: 日本は都道府県名から書かれている行が多い
+      en: In Japan, many rows start with the prefecture name
+  - name: headquarters_address_region_code
+    title:
+      ja: 本社の住所の地域コード
+      en: Headquarters address region code
+    description:
+      ja: ISO 3166-2 のコード。US-NY など
+      en: ISO 3166-2 code such as US-NY
+    dimension: categorical
+  - name: headquarters_address_country_code
+    title:
+      ja: 本社の住所の国コード
+      en: Headquarters address country code
+    description:
+      ja: ISO 3166-1 の 2 文字
+      en: ISO 3166-1 alpha-2
+    entity: country
+  - name: headquarters_address_postal_code
+    title:
+      ja: 本社の住所の郵便番号
+      en: Headquarters address postal code
+    description:
+      ja: 書き方は国によって違う
+      en: The format differs by country
+  - name: registration_authority_code
+    title:
+      ja: 登録機関のコード
+      en: Registration authority code
+    description:
+      ja: RA000412 は日本の法務局。registration_authorities と結び付く
+      en: RA000412 is the Legal Affairs Bureau of Japan. Matches registration_authorities
+    dimension: categorical
+  - name: other_registration_authority
+    title:
+      ja: そのほかの登録機関
+      en: Other registration authority
+    description:
+      ja: コードの一覧に無い登録機関の名前
+      en: Name of a registration authority not on the code list
+  - name: registration_number
+    title:
+      ja: 登録機関での番号
+      en: Registration number
+    description:
+      ja: 登記の番号など。日本の会社は会社法人等番号（12 桁）が多い
+      en: Company register number, etc. Japanese companies mostly have the 12-digit company registration number
+  - name: registration_status
+    title:
+      ja: LEI の登録の状態
+      en: LEI registration status
+    description:
+      ja: ISSUED（有効）、LAPSED（更新切れ）、RETIRED（法人の終了）、DUPLICATE、ANNULLED など
+      en: ISSUED, LAPSED (not renewed), RETIRED (entity ended), DUPLICATE, ANNULLED, etc.
+    dimension: categorical
+  - name: initial_registered_at
+    title:
+      ja: 最初の登録日時
+      en: First registered at
+  - name: last_updated_at
+    title:
+      ja: 最終更新日時
+      en: Last updated at
+  - name: next_renewal_at
+    title:
+      ja: 次の更新期限
+      en: Next renewal due at
+  - name: managing_lei_issuer
+    title:
+      ja: 管理する発行機関
+      en: Managing LEI issuer
+    description:
+      ja: 登録を管理する発行機関の LEI。lei_issuers と結び付く
+      en: LEI of the issuer that manages the record. Matches lei_issuers
+  - name: validation_level
+    title:
+      ja: 確認の度合い
+      en: Validation level
+    description:
+      ja: FULLY_CORROBORATED（公的な資料で確認）、PARTIALLY_CORROBORATED、ENTITY_SUPPLIED_ONLY（自己申告）
+      en: FULLY_CORROBORATED (checked against public sources), PARTIALLY_CORROBORATED or ENTITY_SUPPLIED_ONLY (reported by the entity)
+    dimension: categorical
+  - name: conformity
+    title:
+      ja: GLEIF の方針への適合
+      en: Policy conformity
+    description:
+      ja: CONFORMING・NON_CONFORMING・NOT_APPLICABLE
+      en: CONFORMING, NON_CONFORMING or NOT_APPLICABLE
+    dimension: categorical
+  - name: legal_entity_number
+    title:
+      ja: 法人番号
+      en: Corporate Number
+    description:
+      ja: 日本の 13 桁の番号。会社法人等番号に検査用数字を付けたもの
+      en: "13-digit Japanese number: the company registration number with its check digit"
+    entity: legal_entity
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: GLEIF の検索サイトの、この LEI のページ
+      en: Page of this LEI on the GLEIF search site
+  - name: source_sha256
+    title:
+      ja: 元のファイルの SHA-256
+      en: SHA-256 of the source file
+    description:
+      ja: source_files の sha256 と結び付く
+      en: Matches sha256 in source_files

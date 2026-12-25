@@ -1,0 +1,58 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得したファイル
+  en: Source files
+description:
+  ja: |-
+    このデータセットを作るときに取得した全件ファイルの一覧です。1 行が 1 つのファイルです。
+
+    - ほかのテーブルの source_sha256 が、この sha256 に当たります
+  en: |-
+    The full files fetched to build this dataset. One row is one file.
+
+    - source_sha256 in the other tables matches sha256 in this table
+primary_key: [sha256]
+sources: [golden-copy]
+columns:
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: 取得した URL
+      en: Retrieved URL
+  - name: page_url
+    title:
+      ja: 掲載ページの URL
+      en: URL of the download page
+  - name: published_at
+    title:
+      ja: GLEIF の公表日時
+      en: Published at
+    description:
+      ja: 全件ファイルの基準の日時（UTC）
+      en: Reference time of the file (UTC)
+  - name: sha256
+    title:
+      ja: SHA-256
+      en: SHA-256
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: media_type
+    title:
+      ja: メディアタイプ
+      en: Media type
+  - name: retrieved_at
+    title:
+      ja: 取得日時
+      en: Retrieved at
+  - name: etag
+    title:
+      ja: ETag
+      en: ETag
+  - name: last_modified
+    title:
+      ja: Last-Modified
+      en: Last-Modified
