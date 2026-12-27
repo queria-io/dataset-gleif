@@ -47,3 +47,7 @@ LEI の登録には、法人番号の代わりに会社法人等番号（12 桁�
 ## 出典と利用条件
 
 [GLEIF](https://www.gleif.org/)（Global Legal Entity Identifier Foundation）の [Golden Copy](https://www.gleif.org/en/lei-data/gleif-golden-copy/download-the-golden-copy) と [API](https://www.gleif.org/en/lei-data/gleif-api) のデータを加工して作成しています。GLEIF は LEI のデータを [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) で公開しています（[LEI Data Terms of Use](https://www.gleif.org/en/meta/lei-data-terms-of-use)）。GLEIF がこのデータセットを支援・承認しているものではありません。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
