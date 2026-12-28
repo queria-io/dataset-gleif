@@ -17,12 +17,20 @@ description:
 
     Source: Created by processing LEI data from the Global Legal Entity Identifier Foundation (GLEIF, https://www.gleif.org/). GLEIF does not support or authorize this dataset
 topics:
-  - LEI
-  - 取引主体識別子
-  - 企業マスタ
-  - 法人番号
-  - 親会社
-  - ファンド
+  ja:
+    - LEI
+    - 取引主体識別子
+    - 企業マスタ
+    - 法人番号
+    - 親会社
+    - ファンド
+  en:
+    - LEI
+    - Legal Entity Identifier
+    - company master
+    - corporate number
+    - parent companies
+    - funds
 synonyms: [LEI, 取引主体識別子, Legal Entity Identifier, GLEIF, 企業コード]
 language: en
 licenses:
